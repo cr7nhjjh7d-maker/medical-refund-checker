@@ -426,6 +426,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within {
 .undo-prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: left; animation: undoshrink 6s linear forwards; }
 @keyframes undoshrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
+/* ── 결과 화면 하단 응원 1줄 (2026-12-19) ── */
+.cheer { margin: 16px 2px 2px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--accent-soft); color: var(--ink); font-size: 13.5px; line-height: 1.6; font-weight: 600;
+  text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+
 /* ── 좁은 화면 보정 ── */
 @media (max-width: 360px) {
   .app { padding-left: 11px; padding-right: 11px; }
@@ -917,6 +922,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
           <p class="hint" data-i18n="res.timelineNote"></p>
         </div>
         <div id="resList" class="cards"></div>
+        <p class="cheer" data-i18n="res.cheer"></p>
         <div class="actcard">
           <h3 class="h3" data-i18n="res.actionsTitle"></h3>
           <div class="actgrid">
@@ -1115,6 +1121,7 @@ I18N.ko = {
     timelineToday: '오늘',
     timeNone: '—',
     timeUnknown: '확인 필요',
+    cheer: '몰라서 놓치는 돈이 가장 아까운 법이에요. 해당되는 항목부터 하나씩 확인해 보세요.',
     actionsTitle: '결과 저장 · 관리',
     copySummary: '결과 요약 복사',
     backup: 'JSON 백업 저장',
@@ -1484,6 +1491,7 @@ I18N.en = {
     timelineToday: 'Today',
     timeNone: '—',
     timeUnknown: 'Check date',
+    cheer: 'The money people lose to not knowing is the hardest to get back. Check the items that apply to you, one by one.',
     actionsTitle: 'Save & manage',
     copySummary: 'Copy result summary',
     backup: 'Save JSON backup',
@@ -1849,6 +1857,7 @@ I18N.ja = {
     timelineToday: '今日',
     timeNone: '—',
     timeUnknown: '要確認',
+    cheer: '知らないまま取りこぼすお金が、いちばんもったいないものです。当てはまる項目から1つずつ確認してみてください。',
     actionsTitle: '結果の保存・管理',
     copySummary: '結果要約をコピー',
     backup: 'JSONバックアップを保存',
@@ -2214,6 +2223,7 @@ I18N.zh = {
     timelineToday: '今天',
     timeNone: '—',
     timeUnknown: '需确认',
+    cheer: '因为不知道而漏掉的钱最可惜。先从符合你的项目开始逐个确认吧。',
     actionsTitle: '结果保存·管理',
     copySummary: '复制结果摘要',
     backup: '保存 JSON 备份',
