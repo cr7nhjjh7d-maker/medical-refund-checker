@@ -456,6 +456,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within {
   word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(ja) .refwarn, html:lang(zh) .refwarn { word-break: normal; }
 
+/* ── 기준일 경과 경고 배지 — 30일 amber · 60일 이상 red (2026-12-26, 안전 기능 1) ── */
+.asofage { display: block; margin: 6px 0 8px; padding: 7px 10px 7px 11px; border-radius: 10px;
+  border-left: 4px solid var(--warn); background: var(--warn-soft); color: var(--warn);
+  font-size: 12.5px; font-weight: 800; line-height: 1.45; text-align: left;
+  word-break: keep-all; overflow-wrap: anywhere; }
+.asofage.alert { border-left-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.asofage[hidden] { display: none !important; }
+html:lang(ja) .asofage, html:lang(zh) .asofage { word-break: normal; }
+
+/* ── 공식 기관 직행 버튼 (2026-12-26, 안전 기능 3) ── */
+.offcard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 12px 12px; margin: 0 0 12px; }
+.offgrid { display: flex; flex-direction: column; gap: 8px; }
+.offgrid a.offlink { width: 100%; min-height: 48px; text-decoration: none; justify-content: flex-start; text-align: left; }
+.offgrid a.offlink span:last-child { margin-left: auto; color: var(--accent); font-size: 15px; flex: 0 0 auto; }
+
 </style>
 <!--PU-HEAD-->
 <style id="pu-css">
@@ -918,6 +933,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
         <div class="hero-total">
           <p class="ht-label" data-i18n="res.totalLabel"></p>
           <p class="refwarn" data-i18n="res.refWarn"></p>
+          <p class="asofage" data-asof-age hidden></p>
           <p class="ht-num" id="totalNum"></p>
           <p class="ht-note" id="totalNote" data-i18n="res.totalNote"></p>
           <div class="ht-stats">
@@ -951,6 +967,15 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
             <button type="button" class="btn ghost aibtn" id="aiCopy"><span aria-hidden="true">🤖</span><span data-i18n="res.aiBtn"></span></button>
           </div>
         </div>
+
+        <section class="offcard" id="offCard">
+          <h3 class="h3" data-i18n="res.goOfficialTitle"></h3>
+          <p class="hint" data-i18n="res.goOfficialHint"></p>
+          <div class="offgrid">
+            <a class="btn ghost offlink" href="https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?articleNo=10946900&amp;mode=view" target="_blank" rel="noopener noreferrer"><span data-i18n="res.goNhis"></span><span aria-hidden="true">↗</span></a>
+            <a class="btn ghost offlink" href="https://www.hira.or.kr/rb/npay/index.do?pgmid=HIRAA030009100000" target="_blank" rel="noopener noreferrer"><span data-i18n="res.goHira"></span><span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -1018,6 +1043,10 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 var I18N = {};
 /* 놓친 병원비·환급 1분 체커 — 한국어 */
 I18N.ko = {
+  asOfAge: {
+    warn: '기준일로부터 {n}일 경과 — 최신 기준 확인 권장',
+    alert: '기준일로부터 {n}일 경과 — 규정 변동 가능성 높음, 공식 사이트에서 꼭 확인하세요'
+  },
   feedback: { btn: '의견 보내기', note: '익명 Google 폼 · 로그인·이메일 수집 없음', aria: '익명 Google 폼으로 의견 보내기(새 탭에서 열립니다)' },
   appName: '놓친 병원비·환급 1분 체커',
   short: '병원비 환급 체커',
@@ -1102,6 +1131,10 @@ I18N.ko = {
 
   /* ── 결과 ── */
   res: {
+    goOfficialTitle: '공식 기관에서 직접 확인',
+    goOfficialHint: '버튼을 누르면 공식 기관 페이지가 열려요. 실제 지급액은 공단·심평원 안내가 기준이에요.',
+    goNhis: '공단 본인부담상한제 안내',
+    goHira: '심평원 진료비 확인 신청',
     kicker: '진단 결과',
     h1: '지금 확인할 순서',
     empty: '아직 진단 결과가 없어요. 10개 질문을 터치로 답하면 바로 알려드려요.',
@@ -1393,6 +1426,10 @@ I18N.ko = {
 
 /* Missed Medical Bill & Refund Checker — English */
 I18N.en = {
+  asOfAge: {
+    warn: '{n} days since the basis date — check for updated figures',
+    alert: '{n} days since the basis date — rules may have changed; check the official site'
+  },
   feedback: { btn: 'Send feedback', note: 'Anonymous Google Form · no login or email collected', aria: 'Send feedback through an anonymous Google Form (opens in a new tab)' },
   appName: 'Missed Medical Bill & Refund Checker',
   short: 'Medical Refund Checker',
@@ -1474,6 +1511,10 @@ I18N.en = {
   },
 
   res: {
+    goOfficialTitle: 'Check directly at the official site',
+    goOfficialHint: 'Opens the official page. Actual payouts follow the NHIS and HIRA notices.',
+    goNhis: 'NHIS — out-of-pocket cap guide',
+    goHira: 'HIRA — review your medical bill',
     kicker: 'RESULT',
     h1: 'What to check, in order',
     empty: 'No result yet. Tap through 10 questions and you will see your order right away.',
@@ -1761,6 +1802,10 @@ I18N.en = {
 
 /* 見逃した病院代・還付 1分チェッカー — 日本語 */
 I18N.ja = {
+  asOfAge: {
+    warn: '基準日から{n}日経過 — 最新の基準をご確認ください',
+    alert: '基準日から{n}日経過 — 制度変更の可能性が高いため、公式サイトで必ず確認してください'
+  },
   feedback: { btn: 'ご意見を送る', note: '匿名の Google フォーム · ログイン・メール収集なし', aria: '匿名の Google フォームでご意見を送る（新しいタブで開きます）' },
   appName: '見逃した病院代・還付 1分チェッカー',
   short: '病院代還付チェッカー',
@@ -1842,6 +1887,10 @@ I18N.ja = {
   },
 
   res: {
+    goOfficialTitle: '公式サイトで直接確認',
+    goOfficialHint: 'ボタンを押すと公式ページが開きます。実際の支給額は公団・審査評価院の案内が基準です。',
+    goNhis: '公団 本人負担上限制の案内',
+    goHira: '審査評価院 診療費確認申請',
     kicker: '診断結果',
     h1: '今確認すべき順番',
     empty: 'まだ結果がありません。10個の質問をタップで答えるとすぐに表示します。',
@@ -2129,6 +2178,10 @@ I18N.ja = {
 
 /* 漏领医疗费·退款 1分钟检查器 — 简体中文 */
 I18N.zh = {
+  asOfAge: {
+    warn: '距基准日已过 {n} 天 — 建议确认最新标准',
+    alert: '距基准日已过 {n} 天 — 规定可能已变动，请务必在官方网站确认'
+  },
   feedback: { btn: '发送意见', note: '匿名 Google 表单 · 不收集登录信息或邮箱', aria: '通过匿名 Google 表单发送意见（在新标签页打开）' },
   appName: '漏领医疗费·退款 1分钟检查器',
   short: '医疗费退款检查器',
@@ -2210,6 +2263,10 @@ I18N.zh = {
   },
 
   res: {
+    goOfficialTitle: '前往官方机构直接确认',
+    goOfficialHint: '点击后打开官方页面。实际支付金额以公团与审查评价院说明为准。',
+    goNhis: '公团 个人负担上限制说明',
+    goHira: '审查评价院 诊疗费确认申请',
     kicker: '诊断结果',
     h1: '现在该检查的顺序',
     empty: '还没有诊断结果。点着回答10个问题，马上告诉您。',
@@ -2627,6 +2684,17 @@ var MRC_ENGINE = (function () {
     return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate());
   }
   function addDays(iso, n) { return fromDay(toDay(iso) + n); }
+
+  /* 안전 기능 1: 기준일(asOf) 경과 배지 — 30일 이상 warn, 60일 이상 alert, 30일 미만 ok */
+  function asOfAge(asOf, now) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(asOf || ''))) return { days: 0, level: 'ok' };
+    var n = (now && typeof now.getFullYear === 'function') ? now : new Date();
+    function p2(x) { return (x < 10 ? '0' : '') + x; }
+    var today = n.getFullYear() + '-' + p2(n.getMonth() + 1) + '-' + p2(n.getDate());
+    var days = toDay(today) - toDay(asOf);
+    if (!(days > 0)) days = 0;
+    return { days: days, level: days >= 60 ? 'alert' : (days >= 30 ? 'warn' : 'ok') };
+  }
   function dday(deadline, asof) {
     if (!deadline) return null;
     return toDay(deadline) - toDay(asof || D.ASOF);
@@ -3010,7 +3078,8 @@ var MRC_ENGINE = (function () {
     urgencyOf: urgencyOf,
     cancerList: cancerList,
     scoreItem: scoreItem,
-    amountScore: amountScore
+    amountScore: amountScore,
+    asOfAge: asOfAge
   };
 })();
 
@@ -3222,6 +3291,31 @@ var MRC_ENGINE = (function () {
     } catch (e) { return false; }
   }
 
+  /* ── 기준일 경과 배지 (안전 기능 1) · 공식 직행 버튼 새 탭(안전 기능 3) ── */
+  function renderAsOfAge() {
+    var nodes = D.querySelectorAll('.asofage');
+    if (!nodes.length) return;
+    var info = E.asOfAge(DATA.ASOF, new Date());
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (info.level === 'ok') {
+        el.hidden = true; el.textContent = ''; el.className = 'asofage';
+        el.removeAttribute('data-level'); el.removeAttribute('data-days');
+        continue;
+      }
+      el.hidden = false;
+      el.className = 'asofage ' + info.level;
+      el.setAttribute('data-level', info.level);
+      el.setAttribute('data-days', String(info.days));
+      el.textContent = T('asOfAge.' + info.level, { n: info.days });
+    }
+  }
+  function enhanceOfficialLinks() {
+    if (W.__MRC_MINI) return;
+    var links = D.querySelectorAll('a.offlink');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('target', '_blank');
+  }
+
   /* ── 정적 문구 ── */
   function applyStatic() {
     var nodes = D.querySelectorAll('[data-i18n]');
@@ -3235,6 +3329,7 @@ var MRC_ENGINE = (function () {
     for (var m = 0; m < pl.length; m++) pl[m].hidden = pl[m].getAttribute('data-lang') !== state.lang;
     var meta = D.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#0E1412' : (state.theme === 'sepia' ? '#EDE1C3' : '#F3F0E8'));
+    renderAsOfAge();
   }
 
   function setLang(lang) {
@@ -3851,6 +3946,7 @@ var MRC_ENGINE = (function () {
     loadAll();
     D.documentElement.setAttribute('data-theme', state.theme);
     D.documentElement.lang = state.lang;
+    enhanceOfficialLinks();
     bind();
     renderAll();
     showTab(state.tab);
